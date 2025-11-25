@@ -1,0 +1,67 @@
+<div class="wrapper">
+    <!-- Main Sidebar Container -->
+    <aside class="main-sidebar sidebar-light-primary elevation-4 pl-1 pr-1" style="height: 100vh;">
+        <!-- Brand Logo -->
+        <a href="/" class="brand-link d-flex justify-content-center">
+            <img src="/images/logo.png" alt="Logo" class="brand-image mb-2 mt-4">
+        </a>
+
+        <!-- Sidebar -->
+        <div class="sidebar d-flex flex-column">
+            <!-- Sidebar Menu -->
+            <nav class="mt-5 flex-grow-1 overflow-auto">
+                <ul class="nav nav-pills nav-sidebar flex-column"
+                    data-widget="treeview" data-accordion="false" role="menu">
+                    <li class="nav-item">
+                        <a href="/" class="nav-link">
+                            <i class="nav-icon fas fa-home"></i>
+                            <p>
+                                Главная
+                            </p>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="/list" class="nav-link">
+                            <i class="nav-icon fas fa-money-bill-alt"></i>
+                            <p>
+                                Доходы & Расходы
+                            </p>
+                        </a>
+                    </li>
+                    <li class="nav-item has-treeview">
+                        <a href="javascript:void(0);" class="nav-link">
+                            <p class="d-flex justify-content-between align-items-center">
+                                Категории
+                                <i class="right fas fa-angle-right"></i>
+                            </p>
+                        </a>
+
+                        <ul class="nav nav-treeview">
+                            <li class="nav-item">
+                                <a href="/incomes-list" class="nav-link">
+                                    <p>Доходы</p>
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="/outcomes-list" class="nav-link">
+                                    <p>Расходы</p>
+                                </a>
+                            </li>
+                        </ul>
+                    </li>
+                </ul>
+            </nav>
+            <!-- /.sidebar-menu -->
+        </div>
+        <!-- /.sidebar -->
+        <div class="mt-auto text-center bg-white sidebar-footer">
+            <p class="text-left ml-3">Баланс: <span class="text-primary">500$</span></p>
+            <div class="border-top pt-3 pb-4 pl-3 d-flex align-items-center justify-content-start">
+                <img src="/images/avatar.png" alt="avatar" class="img-circle elevation-2 mr-3" style="width:40px;height:40px;">
+                <span>Roman Chernov</span>
+            </div>
+        </div>
+    </aside>
+    <!-- Main Content -->
+    <div class="content-wrapper" id="content-layout"></div>
+</div>

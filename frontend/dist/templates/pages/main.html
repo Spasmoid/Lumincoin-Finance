@@ -1,0 +1,50 @@
+<div class="main pl-5 pt-5 pr-5">
+    <div class="content-header mb-5">
+        <h1 class="m-0 main-page-header">Главная</h1>
+    </div>
+
+    <section class="content pl-2">
+        <div class="main-navigation">
+            <div class="radio-group">
+                <input type="radio" id="radio-today" name="radio-buttons" value="today" checked>
+                <label for="radio-today">Сегодня</label>
+            </div>
+            <div class="radio-group">
+                <input type="radio" id="radio-week" name="radio-buttons" value="week">
+                <label for="radio-week">Неделя</label>
+            </div>
+            <div class="radio-group">
+                <input type="radio" id="radio-month" name="radio-buttons" value="month">
+                <label for="radio-month">Месяц</label>
+            </div>
+            <div class="radio-group">
+                <input type="radio" id="radio-year" name="radio-buttons" value="year">
+                <label for="radio-year">Год</label>
+            </div>
+            <div class="radio-group">
+                <input type="radio" id="radio-all" name="radio-buttons" value="all">
+                <label for="radio-all">Все</label>
+            </div>
+            <div class="radio-group">
+                <input type="radio" id="radio-interval" name="radio-buttons" value="interval">
+                <label for="radio-interval">Интервал</label>
+            </div>
+            <div class="main-navigation-dates">c <span id="date-from">Дата</span> по <span id="date-until">Дата</span></div>
+        </div>
+
+        <div class="charts">
+            <div class="charts-income">
+                <div class="charts-heading">Доходы</div>
+                <div class="pie-chart">
+                    <canvas id="pie-chart-income" style="min-height: 450px; height: 450px; max-height: 450px; width: 450px;"></canvas>
+                </div>
+            </div>
+            <div class="charts-outcome">
+                <div class="charts-heading">Расходы</div>
+                <div class="pie-chart">
+                    <canvas id="pie-chart-outcome" style="min-height: 450px; height: 450px; max-height: 450px; width: 450px;"></canvas>
+                </div>
+            </div>
+        </div>
+    </section>
+</div>

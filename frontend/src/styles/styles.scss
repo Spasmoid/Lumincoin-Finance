@@ -1,0 +1,250 @@
+.elevation-4 {
+  box-shadow: 0px 0px 0px rgba(0, 0, 0, .25), 0px 0px 2px rgba(0, 0, 0, .22) !important;
+}
+
+.main-sidebar {
+  width: 219px;
+  position: relative;
+  height: 100vh;
+
+  .sidebar-footer {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+  }
+
+  .sidebar{
+    padding-bottom: 88px;
+  }
+
+  .brand-link {
+    .brand-image {
+      width: 98px;
+      height: 40px;
+    }
+  }
+}
+
+.content-wrapper {
+  margin-left: 219px !important;
+  background: white !important;
+}
+
+.nav-link {
+  transition: .2s !important;
+
+  p {
+    font-size: 14px;
+  }
+}
+
+.sidebar-footer {
+  font-size: 14px;
+}
+
+.nav-item {
+  border-radius: 5px;
+  transition: .2s !important;
+}
+
+.nav-item:hover, .menu-open  {
+  background: #0D6EFD;
+}
+
+.menu-open .nav-link {
+  color: white !important;
+}
+
+.nav-link.sub-list {
+  background: white !important;
+  color: #0D6EFD !important;
+}
+
+.nav-item:hover .nav-link {
+  color: #fff !important;
+}
+
+.main-page-header {
+  font-size: 40px !important;
+}
+//----------------------------------------------------------------
+.main-navigation {
+  display: flex;
+  gap: 20px;
+  align-items: center;
+  margin-bottom: 100px;
+}
+
+label {
+  margin-bottom: 0 !important;
+}
+
+.radio-group input[type="radio"] {
+  display: none;
+}
+
+.radio-group label {
+  padding-top: 4px;
+  border-radius: 4px;
+  border: 1px solid #6C757D;
+  cursor: pointer;
+  user-select: none;
+  transition: 0.2s;
+  width: 100px;
+  height: 37px;
+  box-sizing: border-box;
+  text-align: center;
+  font-size: 16px;
+  color: #6C757D;
+  font-weight: 500 !important;
+}
+
+.radio-group label:hover {
+  background: #f0f0f0;
+}
+
+.radio-group input[type="radio"]:checked + label {
+  background: #6C757D;
+  color: white;
+  border-color: #6C757D;
+}
+
+.main-navigation-dates {
+  font-weight: 500;
+}
+
+#date-from, #date-until {
+  margin: 0 27px 0 17px;
+  color: #6C757D;
+  text-decoration-line: underline;
+  text-decoration-style: solid;
+  text-decoration-skip-ink: none;
+  text-decoration-thickness: auto;
+  text-underline-offset: auto;
+  text-underline-position: from-font;
+}
+
+.charts {
+  display: flex;
+  align-items: center;
+  justify-content: start;
+  gap: 210px;
+}
+
+.charts-heading {
+  text-align: center;
+  font-size: 28px;
+  font-weight: 500;
+  margin-bottom: 22px;
+}
+//----------------------------------------------------------------
+.login-box {
+  width: 360px;
+  max-width: 100%;
+  margin: 0 auto;
+
+  .auth-logo {
+    width: 170px;
+    margin: 0 auto;
+
+    img {
+      width: 100%;
+    }
+  }
+
+  .auth-heading {
+    font-weight: 500;
+    font-size: 40px;
+    text-align: center;
+    margin-bottom: 20px;
+    margin-top: 60px;
+  }
+
+  .form-check {
+    margin-bottom: 20px;
+
+    .form-check-input, .form-check-label {
+      cursor: pointer;
+    }
+  }
+
+  .submit-button {
+    width: 100%;
+  }
+
+  .form-action {
+    margin-bottom: 10px;
+  }
+
+  .auth-link {
+    a {
+      margin-left: 10px;
+    }
+  }
+
+  .invalid-feedback {
+    margin-left: 42px;
+  }
+}
+//----------------------------------------------------------------
+.list-page-header {
+  margin-bottom: 25px !important;
+}
+
+.main-links {
+  margin-bottom: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: start;
+  gap: 10px;
+}
+
+.modal-content {
+  .modal-body {
+    padding-top: 40px !important;
+    padding-bottom: 20px !important;
+    p {
+      text-align: center;
+      font-size: 20px;
+      font-weight: 500;
+      margin-bottom: 0 !important;
+    }
+  }
+
+  .modal-footer {
+    border-top: none !important;
+    padding-bottom: 40px !important;
+    padding-top: 0 !important;
+  }
+}
+//----------------------------------------------------------------
+.create-page-inputs {
+  max-width: 400px;
+}
+//----------------------------------------------------------------
+.category-card {
+  border-radius: 12px;
+  border: 1px solid #CED4DA;
+  padding: 20px;
+  margin-bottom: 15px;
+  height: 132px;
+  box-sizing: border-box;
+
+  .category-card-heading {
+    font-size: 28px;
+    font-weight: 500;
+    margin-bottom: 10px;
+  }
+}
+
+.category-card.add {
+  display: flex;
+  font-size: 28px;
+  align-items: center;
+  justify-content: center;
+
+  i {
+    opacity: .5;
+  }
+}

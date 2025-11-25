@@ -1,0 +1,61 @@
+<div class="login-box">
+    <div class="auth-logo">
+        <a href="/">
+            <img src="/images/logo.png" alt="Логотип">
+        </a>
+    </div>
+
+    <div class="auth-heading">Создайте аккаунт</div>
+
+    <form class="auth-form">
+        <div class="form-group">
+            <div class="input-group mb-3">
+                <div class="input-group-prepend">
+                    <span class="input-group-text"><i class="fas fa-user"></i></span>
+                </div>
+                <input type="text" class="form-control" placeholder="Имя">
+                <span id="name-error" class="error invalid-feedback">Заполните имя</span>
+            </div>
+        </div>
+        <div class="form-group">
+            <div class="input-group mb-3">
+                <div class="input-group-prepend">
+                    <span class="input-group-text"><i class="fas fa-user"></i></span>
+                </div>
+                <input type="text" class="form-control" placeholder="Фамилия">
+                <span id="last-name-error" class="error invalid-feedback">Заполните фамилию</span>
+            </div>
+        </div>
+        <div class="form-group">
+            <div class="input-group mb-3">
+                <div class="input-group-prepend">
+                    <span class="input-group-text"><i class="fas fa-envelope-open"></i></span>
+                </div>
+                <input type="text" class="form-control" placeholder="Электронная почта">
+                <span id="email-error" class="error invalid-feedback">Введите корректный E-mail</span>
+            </div>
+        </div>
+        <div class="form-group">
+            <div class="input-group mb-3">
+                <div class="input-group-prepend">
+                    <span class="input-group-text"><i class="fas fa-lock"></i></span>
+                </div>
+                <input type="password" class="form-control" placeholder="Пароль">
+                <span id="password-error" class="error invalid-feedback">Заполните пароль</span>
+            </div>
+        </div>
+        <div class="form-group">
+            <div class="input-group mb-3">
+                <div class="input-group-prepend">
+                    <span class="input-group-text"><i class="fas fa-lock"></i></span>
+                </div>
+                <input type="password" class="form-control" placeholder="Подтверждение пароля">
+                <span id="password-repeat-error" class="error invalid-feedback">Пароли должны совпадать</span>
+            </div>
+        </div>
+        <div class="form-action">
+            <button type="submit" class="btn btn-primary submit-button">Войти</button>
+        </div>
+    </form>
+    <div class="auth-link" style="text-align: center">Уже есть аккаунт? <a href="/login">Войдите в систему</a></div>
+</div>

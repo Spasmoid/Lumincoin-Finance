@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title id="title"></title>
+
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,400,500,700&display=fallback">
+    <link rel="stylesheet" href="/css/all.min.css">
+    <link rel="stylesheet" href="/css/OverlayScrollbars.min.css">
+    <link rel="stylesheet" href="/css/adminlte.min.css">
+    <script src="/js/jquery.min.js"></script>
+    <script src="/js/bootstrap.bundle.min.js"></script>
+    <script src="/js/jquery.overlayScrollbars.min.js"></script>
+    <script src="/js/adminlte.min.js"></script>
+<script defer src="/app.js"></script></head>
+<body style="background: white">
+
+<div id="content"></div>
+
+<script>
+    $(document).on('click', '.nav-item.has-treeview > .nav-link', function (e) {
+        e.preventDefault();
+        $(this).parent().toggleClass('menu-open');
+    });
+</script>
+</body>
+</html>

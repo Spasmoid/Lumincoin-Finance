@@ -1,0 +1,64 @@
+<div class="main pl-5 pt-5 pr-5">
+    <div class="content-header list-page-header mb-5">
+        <h1 class="m-0 main-page-header">Доходы</h1>
+    </div>
+
+    <section class="content pl-2">
+        <div class="row">
+            <div class="col-4">
+                <div class="category-card">
+                    <div class="category-card-heading">Депозиты</div>
+                    <div class="category-card-actions">
+                        <a href="/incomes-edit" class="btn btn-primary mr-2">Редактировать</a>
+                        <a href="javascript:void(0)" class="btn btn-danger" data-toggle="modal" data-target="#modal-default">Удалить</a>
+                    </div>
+                </div>
+            </div>
+            <div class="col-4">
+                <div class="category-card">
+                    <div class="category-card-heading">Зарплата</div>
+                    <div class="category-card-actions">
+                        <a href="/incomes-edit" class="btn btn-primary mr-2">Редактировать</a>
+                        <a href="javascript:void(0)" class="btn btn-danger" data-toggle="modal" data-target="#modal-default">Удалить</a>
+                    </div>
+                </div>
+            </div>
+            <div class="col-4">
+                <div class="category-card">
+                    <div class="category-card-heading">Сбережения</div>
+                    <div class="category-card-actions">
+                        <a href="/incomes-edit" class="btn btn-primary mr-2">Редактировать</a>
+                        <a href="javascript:void(0)" class="btn btn-danger" data-toggle="modal" data-target="#modal-default">Удалить</a>
+                    </div>
+                </div>
+            </div>
+            <div class="col-4">
+                <div class="category-card">
+                    <div class="category-card-heading">Инвестиции</div>
+                    <div class="category-card-actions">
+                        <a href="/incomes-edit" class="btn btn-primary mr-2">Редактировать</a>
+                        <a href="javascript:void(0)" class="btn btn-danger" data-toggle="modal" data-target="#modal-default">Удалить</a>
+                    </div>
+                </div>
+            </div>
+            <div class="col-4">
+                <a href="/incomes-create" class="category-card add"><i class="fas fa-plus text-secondary"></i></a>
+            </div>
+        </div>
+    </section>
+
+    <div class="modal fade" id="modal-default">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-body">
+                    <p>Вы действительно хотите удалить категорию?</p>
+                    <p>Связанные доходы останутся без категории.</p>
+                </div>
+                <div class="modal-footer justify-content-center">
+                    <button type="button" class="btn btn-success">Да, удалить</button>
+                    <button type="button" class="btn btn-danger" data-dismiss="modal">Не удалять</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
