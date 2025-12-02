@@ -12,6 +12,7 @@ import {IncomesEdit} from "./components/categories/incomes/incomes-edit.js";
 import {OutcomesList} from "./components/categories/outcomes/outcomes-list.js";
 import {OutcomesCreate} from "./components/categories/outcomes/outcomes-create.js";
 import {OutcomesEdit} from "./components/categories/outcomes/outcomes-edit.js";
+import {HttpUtils} from "./utils/http-utils.js";
 
 export class Router {
     constructor() {
@@ -187,6 +188,15 @@ export class Router {
 
         const urlRoute = window.location.pathname;
         const newRoute = this.routes.find(item => item.route === urlRoute);
+
+        const publicRoutes = ['/login', '/signup', '/logout'];
+
+        if (!publicRoutes.includes(urlRoute)) {
+            if (!HttpUtils.checkToken()) {
+                history.pushState({}, '', '/login');
+                return await this.activateRoute();
+            }
+        }
 
         if (newRoute) {
             if (newRoute.scripts && newRoute.scripts.length > 0) {
