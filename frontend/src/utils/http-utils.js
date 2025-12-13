@@ -1,4 +1,4 @@
-import config from "./utl-utils.js";
+import config from "./config.js";
 import {AuthUtils} from "./auth-utils.js";
 
 export class HttpUtils {
@@ -58,7 +58,6 @@ export class HttpUtils {
                 }
             }
         }
-
         return result;
     }
 }

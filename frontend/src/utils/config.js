@@ -1,4 +1,4 @@
-const host = process.env.HOST;
+const host = 'http://localhost:3000';
 
 const config = {
     host: host,

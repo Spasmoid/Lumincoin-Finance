@@ -4,43 +4,7 @@
     </div>
 
     <section class="content pl-2">
-        <div class="row">
-            <div class="col-4">
-                <div class="category-card">
-                    <div class="category-card-heading">Депозиты</div>
-                    <div class="category-card-actions">
-                        <a href="/incomes-edit" class="btn btn-primary mr-2">Редактировать</a>
-                        <a href="javascript:void(0)" class="btn btn-danger" data-toggle="modal" data-target="#modal-default">Удалить</a>
-                    </div>
-                </div>
-            </div>
-            <div class="col-4">
-                <div class="category-card">
-                    <div class="category-card-heading">Зарплата</div>
-                    <div class="category-card-actions">
-                        <a href="/incomes-edit" class="btn btn-primary mr-2">Редактировать</a>
-                        <a href="javascript:void(0)" class="btn btn-danger" data-toggle="modal" data-target="#modal-default">Удалить</a>
-                    </div>
-                </div>
-            </div>
-            <div class="col-4">
-                <div class="category-card">
-                    <div class="category-card-heading">Сбережения</div>
-                    <div class="category-card-actions">
-                        <a href="/incomes-edit" class="btn btn-primary mr-2">Редактировать</a>
-                        <a href="javascript:void(0)" class="btn btn-danger" data-toggle="modal" data-target="#modal-default">Удалить</a>
-                    </div>
-                </div>
-            </div>
-            <div class="col-4">
-                <div class="category-card">
-                    <div class="category-card-heading">Инвестиции</div>
-                    <div class="category-card-actions">
-                        <a href="/incomes-edit" class="btn btn-primary mr-2">Редактировать</a>
-                        <a href="javascript:void(0)" class="btn btn-danger" data-toggle="modal" data-target="#modal-default">Удалить</a>
-                    </div>
-                </div>
-            </div>
+        <div class="row" id="incomes-list-container">
             <div class="col-4">
                 <a href="/incomes-create" class="category-card add"><i class="fas fa-plus text-secondary"></i></a>
             </div>
@@ -55,7 +19,7 @@
                     <p>Связанные доходы останутся без категории.</p>
                 </div>
                 <div class="modal-footer justify-content-center">
-                    <button type="button" class="btn btn-success">Да, удалить</button>
+                    <a type="button" class="btn btn-success" id="confirm-delete" data-dismiss="modal">Да, удалить</a>
                     <button type="button" class="btn btn-danger" data-dismiss="modal">Не удалять</button>
                 </div>
             </div>

@@ -7,27 +7,34 @@
         <form>
             <div class="create-page-inputs">
                 <div class="form-group">
-                    <input type="text" class="form-control" id="input-type" placeholder="Тип...">
-                    <span id="type-error" class="error invalid-feedback">Заполните поле</span>
+                    <select class="form-control" id="type-select">
+                        <option value="" disabled hidden>Тип...</option>
+                        <option value="income">Доход</option>
+                        <option value="expense">Расход</option>
+                    </select>
+                    <span id="type-error" class="error invalid-feedback ml-2">Выберите тип</span>
                 </div>
                 <div class="form-group">
-                    <input type="text" class="form-control" id="input-category" placeholder="Категория...">
-                    <span id="category-error" class="error invalid-feedback">Заполните поле</span>
+                    <select class="form-control" id="category-select">
+                        <option value="" disabled selected>Выберите категорию</option>
+                    </select>
+                    <span id="category-error" class="error invalid-feedback ml-2">Выберите категорию</span>
                 </div>
                 <div class="form-group">
-                    <input type="text" class="form-control" id="input-sum" placeholder="Сумма в $...">
-                    <span id="sum-error" class="error invalid-feedback">Заполните поле</span>
+                    <input type="number" class="form-control" id="input-sum" placeholder="Сумма в $..." inputmode="numeric">
+                    <span id="sum-error" class="error invalid-feedback ml-2">Введите валидную сумму</span>
                 </div>
                 <div class="form-group">
-                    <input type="text" class="form-control" id="input-date" placeholder="Дата...">
-                    <span id="date-error" class="error invalid-feedback">Заполните поле</span>
+                    <input type="date" class="form-control" id="input-date">
+                    <span id="date-error" class="error invalid-feedback ml-2">Заполните дату</span>
                 </div>
                 <div class="form-group">
                     <input type="text" class="form-control" id="input-comment" placeholder="Комментарий...">
+                    <span id="comment-error" class="error invalid-feedback ml-2">Заполните поле</span>
                 </div>
             </div>
             <div class="create-page-actions mt-4">
-                <button class="btn btn-success mr-2">Создать</button>
+                <button type="button" class="btn btn-success mr-2" id="create-button">Создать</button>
                 <a href="/list" class="btn btn-danger">Отмена</a>
             </div>
         </form>

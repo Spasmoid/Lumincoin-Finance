@@ -4,88 +4,7 @@
     </div>
 
     <section class="content pl-2">
-        <div class="row">
-            <div class="col-4">
-                <div class="category-card">
-                    <div class="category-card-heading">Еда</div>
-                    <div class="category-card-actions">
-                        <a href="/outcomes-edit" class="btn btn-primary mr-2">Редактировать</a>
-                        <a href="javascript:void(0)" class="btn btn-danger" data-toggle="modal" data-target="#modal-default">Удалить</a>
-                    </div>
-                </div>
-            </div>
-            <div class="col-4">
-                <div class="category-card">
-                    <div class="category-card-heading">Жильё</div>
-                    <div class="category-card-actions">
-                        <a href="/outcomes-edit" class="btn btn-primary mr-2">Редактировать</a>
-                        <a href="javascript:void(0)" class="btn btn-danger" data-toggle="modal" data-target="#modal-default">Удалить</a>
-                    </div>
-                </div>
-            </div>
-            <div class="col-4">
-                <div class="category-card">
-                    <div class="category-card-heading">Здоровье</div>
-                    <div class="category-card-actions">
-                        <a href="/outcomes-edit" class="btn btn-primary mr-2">Редактировать</a>
-                        <a href="javascript:void(0)" class="btn btn-danger" data-toggle="modal" data-target="#modal-default">Удалить</a>
-                    </div>
-                </div>
-            </div>
-            <div class="col-4">
-                <div class="category-card">
-                    <div class="category-card-heading">Кафе</div>
-                    <div class="category-card-actions">
-                        <a href="/outcomes-edit" class="btn btn-primary mr-2">Редактировать</a>
-                        <a href="javascript:void(0)" class="btn btn-danger" data-toggle="modal" data-target="#modal-default">Удалить</a>
-                    </div>
-                </div>
-            </div>
-            <div class="col-4">
-                <div class="category-card">
-                    <div class="category-card-heading">Авто</div>
-                    <div class="category-card-actions">
-                        <a href="/outcomes-edit" class="btn btn-primary mr-2">Редактировать</a>
-                        <a href="javascript:void(0)" class="btn btn-danger" data-toggle="modal" data-target="#modal-default">Удалить</a>
-                    </div>
-                </div>
-            </div>
-            <div class="col-4">
-                <div class="category-card">
-                    <div class="category-card-heading">Одежда</div>
-                    <div class="category-card-actions">
-                        <a href="/outcomes-edit" class="btn btn-primary mr-2">Редактировать</a>
-                        <a href="javascript:void(0)" class="btn btn-danger" data-toggle="modal" data-target="#modal-default">Удалить</a>
-                    </div>
-                </div>
-            </div>
-            <div class="col-4">
-                <div class="category-card">
-                    <div class="category-card-heading">Развлечения</div>
-                    <div class="category-card-actions">
-                        <a href="/outcomes-edit" class="btn btn-primary mr-2">Редактировать</a>
-                        <a href="javascript:void(0)" class="btn btn-danger" data-toggle="modal" data-target="#modal-default">Удалить</a>
-                    </div>
-                </div>
-            </div>
-            <div class="col-4">
-                <div class="category-card">
-                    <div class="category-card-heading">Счета</div>
-                    <div class="category-card-actions">
-                        <a href="/outcomes-edit" class="btn btn-primary mr-2">Редактировать</a>
-                        <a href="javascript:void(0)" class="btn btn-danger" data-toggle="modal" data-target="#modal-default">Удалить</a>
-                    </div>
-                </div>
-            </div>
-            <div class="col-4">
-                <div class="category-card">
-                    <div class="category-card-heading">Спорт</div>
-                    <div class="category-card-actions">
-                        <a href="/outcomes-edit" class="btn btn-primary mr-2">Редактировать</a>
-                        <a href="javascript:void(0)" class="btn btn-danger" data-toggle="modal" data-target="#modal-default">Удалить</a>
-                    </div>
-                </div>
-            </div>
+        <div class="row" id="outcomes-list-container">
             <div class="col-4">
                 <a href="/outcomes-create" class="category-card add"><i class="fas fa-plus text-secondary"></i></a>
             </div>
@@ -100,7 +19,7 @@
                     <p>Связанные расходы останутся без категории.</p>
                 </div>
                 <div class="modal-footer justify-content-center">
-                    <button type="button" class="btn btn-success">Да, удалить</button>
+                    <a type="button" class="btn btn-success" id="confirm-delete" data-dismiss="modal">Да, удалить</a>
                     <button type="button" class="btn btn-danger" data-dismiss="modal">Не удалять</button>
                 </div>
             </div>

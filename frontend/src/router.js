@@ -13,12 +13,16 @@ import {OutcomesList} from "./components/categories/outcomes/outcomes-list.js";
 import {OutcomesCreate} from "./components/categories/outcomes/outcomes-create.js";
 import {OutcomesEdit} from "./components/categories/outcomes/outcomes-edit.js";
 import {HttpUtils} from "./utils/http-utils.js";
+import {IncomesDelete} from "./components/categories/incomes/incomes-delete.js";
+import {OutcomesDelete} from "./components/categories/outcomes/outcomes-delete.js";
+import {Delete} from "./components/categories/delete.js";
 
 export class Router {
     constructor() {
         this.titlePageElement = document.getElementById('title');
         this.contentPageElement = document.getElementById('content');
         this.userName = null;
+        this.balance = null;
 
         this.initEvents();
 
@@ -31,7 +35,7 @@ export class Router {
                 load: () => {
                     document.body.classList.remove('login-page');
                     document.body.style.height = 'auto';
-                    new Main();
+                    new Main(this.openNewRoute.bind(this));
                 },
                 scripts: ['Chart.min.js']
             },
@@ -75,7 +79,7 @@ export class Router {
                 filePathTemplate: '/templates/pages/categories/list.html',
                 useLayout: '/templates/layout.html',
                 load: () => {
-                    new List();
+                    new List(this.openNewRoute.bind(this));
                 }
             },
             {
@@ -84,7 +88,7 @@ export class Router {
                 filePathTemplate: '/templates/pages/categories/create.html',
                 useLayout: '/templates/layout.html',
                 load: () => {
-                    new Create();
+                    new Create(this.openNewRoute.bind(this));
                 }
             },
             {
@@ -93,7 +97,13 @@ export class Router {
                 filePathTemplate: '/templates/pages/categories/edit.html',
                 useLayout: '/templates/layout.html',
                 load: () => {
-                    new Edit();
+                    new Edit(this.openNewRoute.bind(this));
+                }
+            },
+            {
+                route: '/delete',
+                load: () => {
+                    new Delete(this.openNewRoute.bind(this));
                 }
             },
             {
@@ -102,7 +112,7 @@ export class Router {
                 filePathTemplate: '/templates/pages/categories/incomes/list.html',
                 useLayout: '/templates/layout.html',
                 load: () => {
-                    new IncomesList();
+                    new IncomesList(this.openNewRoute.bind(this));
                 }
             },
             {
@@ -111,7 +121,7 @@ export class Router {
                 filePathTemplate: '/templates/pages/categories/incomes/create.html',
                 useLayout: '/templates/layout.html',
                 load: () => {
-                    new IncomesCreate();
+                    new IncomesCreate(this.openNewRoute.bind(this));
                 }
             },
             {
@@ -120,7 +130,13 @@ export class Router {
                 filePathTemplate: '/templates/pages/categories/incomes/edit.html',
                 useLayout: '/templates/layout.html',
                 load: () => {
-                    new IncomesEdit();
+                    new IncomesEdit(this.openNewRoute.bind(this));
+                }
+            },
+            {
+                route: '/incomes-delete',
+                load: () => {
+                    new IncomesDelete(this.openNewRoute.bind(this));
                 }
             },
             {
@@ -129,7 +145,7 @@ export class Router {
                 filePathTemplate: '/templates/pages/categories/outcomes/list.html',
                 useLayout: '/templates/layout.html',
                 load: () => {
-                    new OutcomesList();
+                    new OutcomesList(this.openNewRoute.bind(this));
                 }
             },
             {
@@ -138,7 +154,7 @@ export class Router {
                 filePathTemplate: '/templates/pages/categories/outcomes/create.html',
                 useLayout: '/templates/layout.html',
                 load: () => {
-                    new OutcomesCreate();
+                    new OutcomesCreate(this.openNewRoute.bind(this));
                 }
             },
             {
@@ -147,9 +163,15 @@ export class Router {
                 filePathTemplate: '/templates/pages/categories/outcomes/edit.html',
                 useLayout: '/templates/layout.html',
                 load: () => {
-                    new OutcomesEdit();
+                    new OutcomesEdit(this.openNewRoute.bind(this));
                 }
             },
+            {
+                route: '/outcomes-delete',
+                load: () => {
+                    new OutcomesDelete(this.openNewRoute.bind(this));
+                }
+            }
         ];
     }
 
@@ -226,6 +248,18 @@ export class Router {
                     }
                     this.profileNameElement.innerText = this.userName;
 
+                    this.balanceElement = document.getElementById('balance');
+                    if (!this.balance) {
+                        let currentBalance = localStorage.getItem('balance');
+                        if (currentBalance) {
+                            currentBalance = JSON.parse(currentBalance);
+                            this.balance = currentBalance;
+                        }
+                    }
+                    this.balanceElement.innerText = this.balance;
+
+                    this.activateMenuItem(newRoute);
+
                 } else {
                     this.contentPageElement = document.getElementById('content');
                 }
@@ -239,5 +273,29 @@ export class Router {
             history.pushState({}, '', '/404');
             await this.activateRoute();
         }
+    }
+
+    activateMenuItem(route) {
+        document.querySelectorAll('.sidebar .nav-link').forEach(item => {
+            const href = item.getAttribute('href');
+            if ((route.route.includes(href) && href !== '/') || (route.route === '/' && href === '/')) {
+                item.classList.add('active');
+            } else {
+                item.classList.remove('active');
+            }
+        });
+
+        document.querySelectorAll('.sidebar .has-treeview').forEach(treeItem => {
+            const toggleLink = treeItem.querySelector('.nav-link');
+            const hasActiveChild = treeItem.querySelector('.nav-link.active');
+
+            if (hasActiveChild && hasActiveChild !== toggleLink) {
+                treeItem.classList.add('menu-open');
+                if (toggleLink) toggleLink.classList.add('active');
+            } else {
+                treeItem.classList.remove('menu-open');
+                if (toggleLink) toggleLink.classList.remove('active');
+            }
+        });
     }
 }

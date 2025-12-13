@@ -1,4 +1,4 @@
-import config from "./utl-utils.js";
+import config from "./config.js";
 
 export class AuthUtils {
     static async updateRefreshToken() {

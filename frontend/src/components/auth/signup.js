@@ -1,3 +1,5 @@
+import {HttpUtils} from "../../utils/http-utils";
+
 export class Signup {
     constructor(openNewRoute) {
         this.openNewRoute = openNewRoute;
@@ -61,50 +63,37 @@ export class Signup {
         this.commonError.style.display = 'none';
 
         if (this.validateForm()) {
-            const signupResponse = await fetch('http://localhost:3000/api/signup',{
-                method: 'POST',
-                headers: {
-                    'Content-Type': 'application/json',
-                    'Accept': 'application/json'
-                },
-                body: JSON.stringify({
-                    name: this.nameInput.value,
-                    lastName: this.lastnameInput.value,
-                    email: this.emailInput.value,
-                    password: this.passwordInput.value,
-                    passwordRepeat: this.passwordRepeatInput.value
-                })
-            });
+            const data = {
+                name: this.nameInput.value,
+                lastName: this.lastnameInput.value,
+                email: this.emailInput.value,
+                password: this.passwordInput.value,
+                passwordRepeat: this.passwordRepeatInput.value
+            }
+            const signupResult = await HttpUtils.request('/signup', 'POST', false, data);
 
-            const signupResult = await signupResponse.json();
-            if (signupResult.error || !signupResult.user.name || !signupResult.user.lastName || !signupResult.user.id || !signupResult.user.email) {
-                if (signupResult.message && signupResult.message.contains('User with given email already exist')) {
+            if (signupResult.error || !signupResult.response.user.name || !signupResult.response.user.lastName || !signupResult.response.user.id || !signupResult.response.user.email) {
+                if (signupResult.response.message && signupResult.response.message.startsWith('User with given email already exist')) {
                     this.commonError.style.display = 'block';
                 }
                 return;
             }
 
-            const loginResponse = await fetch('http://localhost:3000/api/login',{
-                method: 'POST',
-                headers: {
-                    'Content-Type': 'application/json',
-                    'Accept': 'application/json'
-                },
-                body: JSON.stringify({
-                    email: signupResult.user.email,
-                    password: this.passwordInput.value,
-                    rememberMe: false
-                })
-            });
+            const loginData = {
+                email: signupResult.response.user.email,
+                password: this.passwordInput.value,
+                rememberMe: false
+            }
 
-            const loginResult = await loginResponse.json();
-            if (loginResult.error || !loginResult.tokens.accessToken || !loginResult.tokens.refreshToken || !loginResult.user.name || !loginResult.user.lastName || !loginResult.user.id) {
+            const loginResult = await HttpUtils.request('/login', 'POST', false, loginData);
+
+            if (loginResult.error || !loginResult.response.tokens.accessToken || !loginResult.response.tokens.refreshToken || !loginResult.response.user.name || !loginResult.response.user.lastName || !loginResult.response.user.id) {
                 return;
             }
 
-            localStorage.setItem('accessToken', loginResult.tokens.accessToken);
-            localStorage.setItem('refreshToken', loginResult.tokens.refreshToken);
-            localStorage.setItem('userData', JSON.stringify({name: loginResult.user.name, lastName: loginResult.user.lastName, id: loginResult.user.id}));
+            localStorage.setItem('accessToken', loginResult.response.tokens.accessToken);
+            localStorage.setItem('refreshToken', loginResult.response.tokens.refreshToken);
+            localStorage.setItem('userData', JSON.stringify({name: loginResult.response.user.name, lastName: loginResult.response.user.lastName, id: loginResult.response.user.id}));
 
             this.openNewRoute('/');
         }
