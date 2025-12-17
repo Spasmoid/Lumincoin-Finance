@@ -8,6 +8,10 @@ export class Login {
             this.openNewRoute('/');
         }
 
+        if (new URLSearchParams(window.location.search).get('registered')) {
+            $('#toast').toast('show');
+        }
+
         this.emailInput = document.getElementById('email-input');
         this.passwordInput = document.getElementById('password-input');
         this.rememberInput = document.getElementById('remember-me');
@@ -57,7 +61,7 @@ export class Login {
             localStorage.setItem('userData', JSON.stringify({name: result.response.user.name, lastName: result.response.user.lastName, id: result.response.user.id}));
 
             const balance = await HttpUtils.request('/balance', 'GET', true);
-            if (balance.error || !balance.response.balance) {
+            if (balance.error) {
                 return;
             }
 

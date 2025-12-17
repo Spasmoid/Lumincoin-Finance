@@ -29,6 +29,7 @@ export class AuthUtils {
             localStorage.removeItem('accessToken');
             localStorage.removeItem('refreshToken');
             localStorage.removeItem('userData');
+            localStorage.removeItem('balance');
         }
 
         return result;

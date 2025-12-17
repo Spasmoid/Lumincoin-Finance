@@ -1,11 +1,12 @@
 <div class="login-box">
     <div class="auth-logo">
-        <a href="/">
+        <a href="javascript:void(0);">
             <img src="/images/logo.png" alt="Логотип">
         </a>
     </div>
 
     <div class="auth-heading">Создайте аккаунт</div>
+    <div id="common-error" class="error invalid-feedback text-center m-0 mb-3">Такой пользователь уже существует</div>
 
     <form class="auth-form">
         <div class="form-group">
@@ -13,7 +14,7 @@
                 <div class="input-group-prepend">
                     <span class="input-group-text"><i class="fas fa-user"></i></span>
                 </div>
-                <input type="text" class="form-control" placeholder="Имя">
+                <input type="text" class="form-control" placeholder="Имя" id="name-input">
                 <span id="name-error" class="error invalid-feedback">Заполните имя</span>
             </div>
         </div>
@@ -22,8 +23,8 @@
                 <div class="input-group-prepend">
                     <span class="input-group-text"><i class="fas fa-user"></i></span>
                 </div>
-                <input type="text" class="form-control" placeholder="Фамилия">
-                <span id="last-name-error" class="error invalid-feedback">Заполните фамилию</span>
+                <input type="text" class="form-control" placeholder="Фамилия" id="lastname-input">
+                <span id="lastname-error" class="error invalid-feedback">Заполните фамилию</span>
             </div>
         </div>
         <div class="form-group">
@@ -31,7 +32,7 @@
                 <div class="input-group-prepend">
                     <span class="input-group-text"><i class="fas fa-envelope-open"></i></span>
                 </div>
-                <input type="text" class="form-control" placeholder="Электронная почта">
+                <input type="text" class="form-control" placeholder="Электронная почта" id="email-input">
                 <span id="email-error" class="error invalid-feedback">Введите корректный E-mail</span>
             </div>
         </div>
@@ -40,8 +41,8 @@
                 <div class="input-group-prepend">
                     <span class="input-group-text"><i class="fas fa-lock"></i></span>
                 </div>
-                <input type="password" class="form-control" placeholder="Пароль">
-                <span id="password-error" class="error invalid-feedback">Заполните пароль</span>
+                <input type="password" class="form-control" placeholder="Пароль" id="password-input">
+                <span id="password-error" class="error invalid-feedback">Заполните пароль (минимум 6 символов)</span>
             </div>
         </div>
         <div class="form-group">
@@ -49,12 +50,12 @@
                 <div class="input-group-prepend">
                     <span class="input-group-text"><i class="fas fa-lock"></i></span>
                 </div>
-                <input type="password" class="form-control" placeholder="Подтверждение пароля">
-                <span id="password-repeat-error" class="error invalid-feedback">Пароли должны совпадать</span>
+                <input type="password" class="form-control" placeholder="Подтверждение пароля" id="password-repeat-input">
+                <span id="password-repeat-error" class="error invalid-feedback">Пароли не совпадают или не заполнены</span>
             </div>
         </div>
         <div class="form-action">
-            <button type="submit" class="btn btn-primary submit-button">Войти</button>
+            <button type="button" class="btn btn-primary submit-button" id="submit-button">Войти</button>
         </div>
     </form>
     <div class="auth-link" style="text-align: center">Уже есть аккаунт? <a href="/login">Войдите в систему</a></div>

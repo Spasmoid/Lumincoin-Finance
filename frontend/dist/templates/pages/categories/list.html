@@ -6,10 +6,10 @@
     <section class="content pl-2">
         <div class="main-links">
             <div class="main-link">
-                <a href="/create" class="btn btn-success">Создать доход</a>
+                <a href="/create?type=income" class="btn btn-success">Создать доход</a>
             </div>
             <div class="main-link">
-                <a href="/create" class="btn btn-danger">Создать расход</a>
+                <a href="/create?type=expense" class="btn btn-danger">Создать расход</a>
             </div>
         </div>
 
@@ -38,7 +38,7 @@
                 <input type="radio" id="radio-interval" name="radio-buttons" value="interval">
                 <label for="radio-interval">Интервал</label>
             </div>
-            <div class="main-navigation-dates">c <span id="date-from">Дата</span> по <span id="date-until">Дата</span></div>
+            <div class="main-navigation-dates">c <input type="date" id="date-from" disabled> по <input type="date" id="date-until" disabled></div>
         </div>
 
         <table class="table">
@@ -53,34 +53,13 @@
                 <th></th>
             </tr>
             </thead>
-            <tbody>
-            <tr>
-                <td>1</td>
-                <td class="text-success">доход</td>
-                <td>зарплата</td>
-                <td>500$</td>
-                <td>11.09.2022</td>
-                <td></td>
-                <td>
-                    <a href="javascript:void(0)" style="margin-right: 5px" data-toggle="modal" data-target="#modal-default"><i class="fas fa-trash"></i></a>
-                    <a href="/edit"><i class="fas fa-pen"></i></a>
-                </td>
-            </tr>
-            <tr>
-                <td>2</td>
-                <td class="text-danger">расход</td>
-                <td>жильё</td>
-                <td>2 500$</td>
-                <td>12.09.2022</td>
-                <td></td>
-                <td>
-                    <a href="javascript:void(0)" style="margin-right: 5px" data-toggle="modal" data-target="#modal-default"><i class="fas fa-trash"></i></a>
-                    <a href="/edit"><i class="fas fa-pen"></i></a>
-                </td>
-            </tr>
+            <tbody id="operations">
+
             </tbody>
         </table>
     </section>
+
+    <div id="empty-message" class="text-center mt-4 text-secondary d-none">Операции в текущем интервале не найдены</div>
 
     <div class="modal fade" id="modal-default">
         <div class="modal-dialog modal-dialog-centered">
@@ -89,8 +68,8 @@
                     <p>Вы действительно хотите удалить операцию?</p>
                 </div>
                 <div class="modal-footer justify-content-center">
-                    <button type="button" class="btn btn-success">Да, удалить</button>
-                    <button type="button" class="btn btn-danger" data-dismiss="modal">Не удалять</button>
+                    <a type="button" class="btn btn-success" id="confirm-delete" data-dismiss="modal">Да, удалить</a>
+                    <a type="button" class="btn btn-danger" data-dismiss="modal">Не удалять</a>
                 </div>
             </div>
         </div>

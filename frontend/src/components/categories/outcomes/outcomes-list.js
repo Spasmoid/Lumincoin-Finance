@@ -11,7 +11,6 @@ export class OutcomesList {
     async getOutcomes() {
         const result = await HttpUtils.request('/categories/expense');
         if (result.error || result.response.length < 1) {
-            alert(result.response.message);
             return result.redirect ? this.openNewRoute(result.redirect) : null;
         }
 
@@ -22,6 +21,7 @@ export class OutcomesList {
         for (let i = 0; i < outcomes.length; i++) {
             const colElement = document.createElement('div');
             colElement.classList.add('col-4');
+            colElement.classList.add('categories-col-element');
             const categoryCardElement = document.createElement('div');
             categoryCardElement.classList.add('category-card');
             const categoryCardHeadingElement = document.createElement('div');

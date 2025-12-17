@@ -22,7 +22,7 @@ export class Router {
         this.titlePageElement = document.getElementById('title');
         this.contentPageElement = document.getElementById('content');
         this.userName = null;
-        this.balance = null;
+        this.balance = 0;
 
         this.initEvents();
 
@@ -249,12 +249,10 @@ export class Router {
                     this.profileNameElement.innerText = this.userName;
 
                     this.balanceElement = document.getElementById('balance');
-                    if (!this.balance) {
+                    if (this.balance === 0 && localStorage.getItem('balance')) {
                         let currentBalance = localStorage.getItem('balance');
-                        if (currentBalance) {
-                            currentBalance = JSON.parse(currentBalance);
-                            this.balance = currentBalance;
-                        }
+                        currentBalance = JSON.parse(currentBalance);
+                        this.balance = currentBalance;
                     }
                     this.balanceElement.innerText = this.balance;
 

@@ -4,6 +4,9 @@ export class Main {
     constructor(openNewRoute) {
         this.openNewRoute = openNewRoute;
 
+        this.incomeChart = null;
+        this.outcomeChart = null;
+
         this.loadOperations('today').then();
         this.initEvents();
     }
@@ -34,13 +37,21 @@ export class Main {
                 }
             });
         });
+
+        this.dateFrom.addEventListener('change', () => this.onDateChange());
+        this.dateUntil.addEventListener('change', () => this.onDateChange());
     }
 
     async getIncomeCategories() {
         const result = await HttpUtils.request('/categories/income');
 
-        if (result.error || result.response.length <= 0) {
-            return result.redirect ? this.openNewRoute(result.redirect) : null;
+        if (result.redirect) {
+            this.openNewRoute(result.redirect);
+            return [];
+        }
+
+        if (result.error || !Array.isArray(result.response)) {
+            return [];
         }
 
         return result.response;
@@ -49,8 +60,13 @@ export class Main {
     async getOutcomeCategories() {
         const result = await HttpUtils.request('/categories/expense');
 
-        if (result.error || result.response.length <= 0) {
-            return result.redirect ? this.openNewRoute(result.redirect) : null;
+        if (result.redirect) {
+            this.openNewRoute(result.redirect);
+            return [];
+        }
+
+        if (result.error || !Array.isArray(result.response)) {
+            return [];
         }
 
         return result.response;
@@ -113,25 +129,12 @@ export class Main {
     }
 
     async loadCharts() {
-        let pieChartIncomeCanvas = $('#pie-chart-income').get(0).getContext('2d');
-        let pieChartOutcomeCanvas = $('#pie-chart-outcome').get(0).getContext('2d');
-        // let pieData = {
-        //     labels: [
-        //         'Red',
-        //         'Orange',
-        //         'Yellow',
-        //         'Green',
-        //         'Blue',
-        //     ],
-        //     datasets: [
-        //         {
-        //             data: [700,500,400,600,300],
-        //             backgroundColor : ['#DC3545', '#FD7E14', '#FFC107', '#20C997', '#0D6EFD'],
-        //         }
-        //     ]
-        // }
+        const pieChartIncomeCanvas = $('#pie-chart-income').get(0).getContext('2d');
+        const pieChartOutcomeCanvas = $('#pie-chart-outcome').get(0).getContext('2d');
 
         const incomeCategories = await this.getIncomeCategories();
+        const outcomeCategories = await this.getOutcomeCategories();
+
         let incomeLabels = [];
         if (incomeCategories && incomeCategories.length > 0) {
             for (let i = 0; i < incomeCategories.length; i++) {
@@ -139,17 +142,6 @@ export class Main {
             }
             incomeLabels.push('Без категории');
         }
-        let pieDataIncome = {
-            labels: incomeLabels,
-            datasets: [
-                {
-                    data: this.getSumsByCategory(Array.from(await this.getIncomeCategories().then()), this.incomes),
-                    backgroundColor: this.generateColors(this.getSumsByCategory(Array.from(await this.getIncomeCategories().then()), this.incomes))
-                }
-            ]
-        };
-
-        const outcomeCategories = await this.getOutcomeCategories();
         let outcomeLabels = [];
         if (outcomeCategories && outcomeCategories.length > 0) {
             for (let i = 0; i < outcomeCategories.length; i++) {
@@ -157,35 +149,36 @@ export class Main {
             }
             outcomeLabels.push('Без категории');
         }
-        let pieDataOutcome = {
-            labels: outcomeLabels,
-            datasets: [
-                {
-                    data: this.getSumsByCategory(Array.from(await this.getOutcomeCategories().then()), this.outcomes),
-                    backgroundColor: this.generateColors(this.getSumsByCategory(Array.from(await this.getOutcomeCategories().then()), this.outcomes))
-                }
-            ]
+
+        const incomeSums = this.getSumsByCategory(incomeCategories, this.incomes);
+        const outcomeSums = this.getSumsByCategory(outcomeCategories, this.outcomes);
+
+        const pieDataIncome = {
+            labels: incomeLabels,
+            datasets: [{
+                data: incomeSums,
+                backgroundColor: this.generateColors(incomeSums)
+            }]
         };
 
-        let pieOptions = {
-            maintainAspectRatio : false,
-            responsive : true,
-        }
+        const pieDataOutcome = {
+            labels: outcomeLabels,
+            datasets: [{
+                data: outcomeSums,
+                backgroundColor: this.generateColors(outcomeSums)
+            }]
+        };
 
-        new Chart(pieChartIncomeCanvas, {
-            type: 'pie',
-            data: pieDataIncome,
-            options: pieOptions
-        });
-        new Chart(pieChartOutcomeCanvas, {
-            type: 'pie',
-            data: pieDataOutcome,
-            options: pieOptions
-        });
+        const pieOptions = {
+            maintainAspectRatio: false,
+            responsive: true,
+        };
 
-        console.log(Array.from(await this.getIncomeCategories().then()));
-        console.log(this.incomes);
-        console.log(this.getSumsByCategory(Array.from(await this.getIncomeCategories().then()), this.incomes));
+        if (this.incomeChart) this.incomeChart.destroy();
+        if (this.outcomeChart) this.outcomeChart.destroy();
+
+        this.incomeChart = new Chart(pieChartIncomeCanvas, { type: 'pie', data: pieDataIncome, options: pieOptions });
+        this.outcomeChart = new Chart(pieChartOutcomeCanvas, { type: 'pie', data: pieDataOutcome, options: pieOptions });
     }
 
     getSumsByCategory(categories, operations) {

@@ -79,23 +79,7 @@ export class Signup {
                 return;
             }
 
-            const loginData = {
-                email: signupResult.response.user.email,
-                password: this.passwordInput.value,
-                rememberMe: false
-            }
-
-            const loginResult = await HttpUtils.request('/login', 'POST', false, loginData);
-
-            if (loginResult.error || !loginResult.response.tokens.accessToken || !loginResult.response.tokens.refreshToken || !loginResult.response.user.name || !loginResult.response.user.lastName || !loginResult.response.user.id) {
-                return;
-            }
-
-            localStorage.setItem('accessToken', loginResult.response.tokens.accessToken);
-            localStorage.setItem('refreshToken', loginResult.response.tokens.refreshToken);
-            localStorage.setItem('userData', JSON.stringify({name: loginResult.response.user.name, lastName: loginResult.response.user.lastName, id: loginResult.response.user.id}));
-
-            this.openNewRoute('/');
+            this.openNewRoute('/login?registered=true');
         }
     }
 }

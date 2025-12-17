@@ -38,7 +38,6 @@ export class Create {
         if (this.typeInputElement.value && this.typeInputElement.value === 'income') {
             const result = await HttpUtils.request('/categories/income');
             if (result.error || result.response.length < 1) {
-                alert(result.response.message);
                 return result.redirect ? this.openNewRoute(result.redirect) : null;
             }
 
@@ -46,7 +45,6 @@ export class Create {
         } else if (this.typeInputElement.value && this.typeInputElement.value === 'expense') {
             const result = await HttpUtils.request('/categories/expense');
             if (result.error || result.response.length < 1) {
-                alert(result.response.message);
                 return result.redirect ? this.openNewRoute(result.redirect) : null;
             }
 
@@ -117,7 +115,6 @@ export class Create {
             const result = await HttpUtils.request('/operations', 'POST', true, data);
 
             if (result.error || !result.response.id || !result.response.type || !result.response.amount || !result.response.date || !result.response.comment || !result.response.category) {
-                alert(result.response.message);
                 return result.redirect ? this.openNewRoute(result.redirect) : null;
             }
 
