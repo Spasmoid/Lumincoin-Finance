@@ -24,7 +24,6 @@ export class Logout {
         localStorage.removeItem('accessToken');
         localStorage.removeItem('refreshToken');
         localStorage.removeItem('userData');
-        localStorage.removeItem('balance');
 
         location.reload();
 

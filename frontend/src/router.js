@@ -22,7 +22,6 @@ export class Router {
         this.titlePageElement = document.getElementById('title');
         this.contentPageElement = document.getElementById('content');
         this.userName = null;
-        this.balance = 0;
 
         this.initEvents();
 
@@ -249,13 +248,10 @@ export class Router {
                     this.profileNameElement.innerText = this.userName;
 
                     this.balanceElement = document.getElementById('balance');
-                    if (this.balance === 0 && localStorage.getItem('balance')) {
-                        let currentBalance = localStorage.getItem('balance');
-                        currentBalance = JSON.parse(currentBalance);
-                        this.balance = currentBalance;
+                    const result = await HttpUtils.request('/balance', 'GET', true);
+                    if (!result.error) {
+                        this.balanceElement.innerText = result.response.balance;
                     }
-                    this.balanceElement.innerText = this.balance;
-
                     this.activateMenuItem(newRoute);
 
                 } else {

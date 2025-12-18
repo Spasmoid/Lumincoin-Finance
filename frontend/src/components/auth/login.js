@@ -60,13 +60,6 @@ export class Login {
             localStorage.setItem('refreshToken', result.response.tokens.refreshToken);
             localStorage.setItem('userData', JSON.stringify({name: result.response.user.name, lastName: result.response.user.lastName, id: result.response.user.id}));
 
-            const balance = await HttpUtils.request('/balance', 'GET', true);
-            if (balance.error) {
-                return;
-            }
-
-            localStorage.setItem('balance', balance.response.balance);
-
             this.openNewRoute('/');
         }
     }
