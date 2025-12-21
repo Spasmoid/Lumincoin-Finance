@@ -1,4 +1,4 @@
-import config from "./utl-utils.js";
+import config from "./config.js";
 import {AuthUtils} from "./auth-utils.js";
 
 export class HttpUtils {
@@ -46,6 +46,7 @@ export class HttpUtils {
             result.error = true;
             if (useAuth && response.status === 401) {
                 if (!token) {
+                    location.reload();
                     result.redirect = '/login';
                 } else {
                     const updateTokenResult = await AuthUtils.updateRefreshToken();
@@ -53,12 +54,12 @@ export class HttpUtils {
                     if (updateTokenResult) {
                         return this.request(url, method, useAuth, body);
                     } else {
+                        location.reload();
                         result.redirect = '/login';
                     }
                 }
             }
         }
-
         return result;
     }
 }

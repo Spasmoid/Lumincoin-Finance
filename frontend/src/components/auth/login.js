@@ -1,9 +1,15 @@
+import {HttpUtils} from "../../utils/http-utils.js";
+
 export class Login {
     constructor(openNewRoute) {
         this.openNewRoute = openNewRoute;
 
         if (localStorage.getItem('accessToken')) {
             this.openNewRoute('/');
+        }
+
+        if (new URLSearchParams(window.location.search).get('registered')) {
+            $('#toast').toast('show');
         }
 
         this.emailInput = document.getElementById('email-input');
@@ -38,28 +44,21 @@ export class Login {
         this.commonError.style.display = 'none';
 
         if (this.validateForm()) {
-            const response = await fetch('http://localhost:3000/api/login',{
-                method: 'POST',
-                headers: {
-                    'Content-Type': 'application/json',
-                    'Accept': 'application/json'
-                },
-                body: JSON.stringify({
-                    email: this.emailInput.value,
-                    password: this.passwordInput.value,
-                    rememberMe: this.rememberInput.checked
-                })
-            });
+            const data = {
+                email: this.emailInput.value,
+                password: this.passwordInput.value,
+                rememberMe: this.rememberInput.checked
+            }
+            const result = await HttpUtils.request('/login', 'POST', false, data);
 
-            const result = await response.json();
-            if (result.error || !result.tokens.accessToken || !result.tokens.refreshToken || !result.user.name || !result.user.lastName || !result.user.id) {
+            if (result.error || !result.response.tokens.accessToken || !result.response.tokens.refreshToken || !result.response.user.name || !result.response.user.lastName || !result.response.user.id) {
                 this.commonError.style.display = 'block';
                 return;
             }
 
-            localStorage.setItem('accessToken', result.tokens.accessToken);
-            localStorage.setItem('refreshToken', result.tokens.refreshToken);
-            localStorage.setItem('userData', JSON.stringify({name: result.user.name, lastName: result.user.lastName, id: result.user.id}));
+            localStorage.setItem('accessToken', result.response.tokens.accessToken);
+            localStorage.setItem('refreshToken', result.response.tokens.refreshToken);
+            localStorage.setItem('userData', JSON.stringify({name: result.response.user.name, lastName: result.response.user.lastName, id: result.response.user.id}));
 
             this.openNewRoute('/');
         }

@@ -25,6 +25,8 @@ export class Logout {
         localStorage.removeItem('refreshToken');
         localStorage.removeItem('userData');
 
+        location.reload();
+
         this.openNewRoute('/login');
     }
 }

@@ -29,7 +29,7 @@
                         </a>
                     </li>
                     <li class="nav-item has-treeview">
-                        <a href="javascript:void(0);" class="nav-link">
+                        <a href="javascript:void(0);" class="nav-link nav-link-categories">
                             <p class="d-flex justify-content-between align-items-center">
                                 Категории
                                 <i class="right fas fa-angle-right"></i>
@@ -38,12 +38,12 @@
 
                         <ul class="nav nav-treeview">
                             <li class="nav-item">
-                                <a href="/incomes-list" class="nav-link">
+                                <a href="/incomes-list" class="nav-link treeview-nav-link">
                                     <p>Доходы</p>
                                 </a>
                             </li>
                             <li class="nav-item">
-                                <a href="/outcomes-list" class="nav-link">
+                                <a href="/outcomes-list" class="nav-link treeview-nav-link" style="border-bottom-left-radius: .25rem !important; border-bottom-right-radius: .25rem !important;">
                                     <p>Расходы</p>
                                 </a>
                             </li>
@@ -55,16 +55,31 @@
         </div>
         <!-- /.sidebar -->
         <div class="mt-auto text-center bg-white sidebar-footer">
-            <p class="text-left ml-3">Баланс: <span class="text-primary">500$</span></p>
-            <div class="border-top pt-3 pb-3 pl-3 d-flex align-items-center justify-content-start">
-                <img src="/images/avatar.png" alt="avatar" class="img-circle elevation-2 mr-3" style="width:40px;height:40px;">
+            <p class="text-left ml-3">Баланс: <span class="text-primary" id="balance"></span><span class="text-primary">$</span></p>
+            <div class="border-top pt-3 pb-3 pl-3 pr-2 d-flex align-items-center justify-content-start">
+                <div class="dropdown">
+                    <img src="/images/avatar.png" alt="avatar" class="img-circle elevation-2 mr-3 dropdown-toggle" style="width:40px;height:40px; cursor:pointer;" id="profileDropdown" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                    <div class="dropdown-menu" aria-labelledby="profileDropdown">
+                        <a class="dropdown-item text-danger logout-button" data-toggle="modal" data-target="#modal-default">Выйти</a>
+                    </div>
+                </div>
                 <span id="profile-name" class="text-left"></span>
-            </div>
-            <div class="logout-link pb-4">
-                <a href="/logout">Выйти из аккаунта <i class="fas fa-door-open ml-2"></i></a>
             </div>
         </div>
     </aside>
     <!-- Main Content -->
+    <div class="modal fade" id="modal-default">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-body">
+                    <p>Вы действительно хотите выйти из аккаунта?</p>
+                </div>
+                <div class="modal-footer justify-content-center">
+                    <a type="button" class="btn btn-success" id="confirm-delete" data-dismiss="modal" href="/logout">Да, выйти</a>
+                    <a type="button" class="btn btn-danger" data-dismiss="modal">Отмена</a>
+                </div>
+            </div>
+        </div>
+    </div>
     <div class="content-wrapper" id="content-layout"></div>
 </div>
