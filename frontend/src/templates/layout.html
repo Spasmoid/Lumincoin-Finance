@@ -60,7 +60,7 @@
                 <div class="dropdown">
                     <img src="/images/avatar.png" alt="avatar" class="img-circle elevation-2 mr-3 dropdown-toggle" style="width:40px;height:40px; cursor:pointer;" id="profileDropdown" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
                     <div class="dropdown-menu" aria-labelledby="profileDropdown">
-                        <a class="dropdown-item text-danger logout-button" data-toggle="modal" data-target="#modal-default">Выйти</a>
+                        <a class="dropdown-item text-danger logout-button" data-toggle="modal" data-target="#modal-default-logout">Выйти</a>
                     </div>
                 </div>
                 <span id="profile-name" class="text-left"></span>
@@ -68,14 +68,14 @@
         </div>
     </aside>
     <!-- Main Content -->
-    <div class="modal fade" id="modal-default">
+    <div class="modal fade" id="modal-default-logout">
         <div class="modal-dialog modal-dialog-centered">
             <div class="modal-content">
                 <div class="modal-body">
                     <p>Вы действительно хотите выйти из аккаунта?</p>
                 </div>
                 <div class="modal-footer justify-content-center">
-                    <a type="button" class="btn btn-success" id="confirm-delete" data-dismiss="modal" href="/logout">Да, выйти</a>
+                    <a type="button" class="btn btn-success" id="confirm-logout" data-dismiss="modal" href="/logout">Да, выйти</a>
                     <a type="button" class="btn btn-danger" data-dismiss="modal">Отмена</a>
                 </div>
             </div>
