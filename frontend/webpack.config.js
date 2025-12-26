@@ -5,7 +5,7 @@ const Dotenv = require("dotenv-webpack");
 
 module.exports = {
     mode: 'development',
-    entry: './src/app.js',
+    entry: './src/app.ts',
     output: {
         filename: 'app.js',
         path: path.resolve(__dirname, 'dist'),
@@ -42,6 +42,11 @@ module.exports = {
     module: {
         rules: [
             {
+                test: /\.tsx?$/,
+                use: 'ts-loader',
+                exclude: /node_modules/,
+            },
+            {
                 test: /\.js$/,
                 exclude: /node_modules/,
                 use: {
@@ -62,5 +67,8 @@ module.exports = {
                 ],
             },
         ]
+    },
+    resolve: {
+        extensions: ['.tsx', '.ts', '.js'],
     }
 };
